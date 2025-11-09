@@ -1,28 +1,42 @@
-import React from 'react'
-import { Link } from 'react-router-dom';
-
+import React, { useContext, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom';
+import axios from 'axios';
 import appLogo from '../../assets/app-logo.png';
+import {UserContextData} from '../../context/userContext';
 
 const UserSignup = () => {
 
-  const [email, setEmail] = React.useState('');
-  const [password, setPassword] = React.useState('');
-  const [firstName, setFirstName] = React.useState('');
-  const [lastName, setLastName] = React.useState('');
-  const [userData, setUserData] = React.useState({});
+  const navigate = useNavigate();
+  const {user, setUser} = useContext(UserContextData);
 
-  const submitHandler = (e) => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [userData, setUserData] = useState({});
+
+  const submitHandler = async (e) => {
 
     e.preventDefault();
 
-    setUserData({
+    const newUser = {
       fullname:{
-        firstName: firstName,
-        lastName: lastName,
+        firstname: firstName,
+        lastname: lastName,
       },
       email: email,
       password: password
-    });
+    };
+
+    const response = await axios.post(`${import.meta.env.VITE_BASE_URL}/users/register`,newUser);
+
+    if(response.status===201){
+      const data = response.data;
+      setUser(data.user);
+      navigate('/user/home');
+    }
+
+
     setEmail('');
     setPassword('');
     setFirstName('');
@@ -73,7 +87,7 @@ const UserSignup = () => {
             }}
             className="mb-3 bg-[#eeeeee] rounded px-4 py-2 w-full text-base placeholder:text-sm placeholder:text-[#7f7f7f] mb-3" type="password" placeholder="Enter your password" required />
 
-          <button className="bg-[#111] text-white font-semibold  rounded px-4 py-2 w-full mt-6" type="submit">Login</button>
+          <button className="bg-[#111] text-white font-semibold  rounded px-4 py-2 w-full mt-6" type="submit">Create Account</button>
 
           <p className="mt-5 text-center">Already have a account? <Link to='/user/login' className="text-blue-600">Login here</Link></p>
         </form>

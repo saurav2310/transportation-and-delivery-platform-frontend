@@ -1,32 +1,66 @@
 import React from 'react';
-import {useState} from 'react';
+import { useState, useContext } from 'react';
 import { Link } from 'react-router-dom';
 import appLogo from '../../assets/app-logo.png';
+import { CaptainContextData } from '../../context/captainContext';
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
+
 
 const CaptainSignup = () => {
-   const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [firstName, setFirstName] = useState('');
-    const [lastName, setLastName] = useState('');
-    const [userData, setUserData] = useState({});
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [userData, setUserData] = useState({});
+  const [vehicleColor, setVehicleColor] = useState('');
+  const [vehiclePlate, setVehiclePlate] = useState('');
+  const [vehicleCapacity, setVehicleCapacity] = useState('');
+  const [vehicleType, setVehicleType] = useState('');
+
+  const { captain, setCaptain } = useContext(CaptainContextData);
 
 
-    const submitHandler = (e) => {
+  const navigate = useNavigate();
+
+
+  const submitHandler = async (e) => {
 
     e.preventDefault();
 
-    setUserData({
-      fullname:{
-        firstName: firstName,
-        lastName: lastName,
+    const captainData = {
+      fullname: {
+        firstname: firstName,
+        lastname: lastName,
       },
       email: email,
-      password: password
-    });
+      password: password,
+      vehicle:{
+        color:vehicleColor,
+        plate:vehiclePlate,
+        capacity:vehicleCapacity,
+        vehicleType:vehicleType
+      }
+    };
+
+    const response = await axios.post(`${import.meta.env.VITE_BASE_URL}/captains/register`,captainData);
+
+    if(response.status ===201){
+      const data = response.data;
+      setCaptain(data.captain);
+      navigate('/captain/home');
+    }
+
+
+
     setEmail('');
     setPassword('');
     setFirstName('');
     setLastName('');
+    setVehicleCapacity('');
+    setVehiclePlate('');
+    setVehicleType('');
+    setVehicleColor('');
 
   }
 
@@ -73,8 +107,50 @@ const CaptainSignup = () => {
               setPassword(e.target.value)
             }}
             className="mb-3 bg-[#eeeeee] rounded px-4 py-2 w-full text-base placeholder:text-sm placeholder:text-[#7f7f7f] mb-3" type="password" placeholder="Enter your password" required />
+          <h3 className="text-base font-medium mb-2 ">Vehicle Details</h3>
+          <div className="mb-3 flex gap-2">
+            <select
+              value={vehicleType}
+              onChange={(e) => setVehicleType(e.target.value)}
+              className="bg-[#eeeeee] rounded px-4 py-2 w-full text-base mb-3"
+              required
+            >
+              <option value="">Vehicle Type</option>
+              <option value="car">Car</option>
+              <option value="bike">Bike</option>
+              <option value="auto">Auto</option>
+            </select>
+            <input
+            value={vehicleCapacity}
+            onChange={(e) => setVehicleCapacity(e.target.value)}
+            className="bg-[#eeeeee] rounded px-4 py-2 w-full text-base placeholder:text-sm placeholder:text-[#7f7f7f] mb-3"
+            type="number"
+            placeholder="Vehicle Capacity"
+            required
+          />
+          </div>
 
-          <button className="bg-[#111] text-white font-semibold  rounded px-4 py-2 w-full mt-6" type="submit">Login</button>
+          <div className="flex gap-2 mb-3">
+            <input
+              value={vehicleColor}
+              onChange={(e) => setVehicleColor(e.target.value)}
+              className="bg-[#eeeeee] rounded px-4 py-2 w-full text-base placeholder:text-sm placeholder:text-[#7f7f7f]"
+              type="text"
+              placeholder="Vehicle Color"
+              required
+            />
+            <input
+              value={vehiclePlate}
+              onChange={(e) => setVehiclePlate(e.target.value)}
+              className="bg-[#eeeeee] rounded px-4 py-2 w-full text-base placeholder:text-sm placeholder:text-[#7f7f7f]"
+              type="text"
+              placeholder="Vehicle Plate Number"
+              required
+            />
+          </div>
+
+          
+          <button className="bg-[#111] text-white font-semibold  rounded px-4 py-2 w-full mt-6" type="submit">Create Account</button>
 
           <p className="mt-5 text-center">Already have a account? <Link to='/captain/login' className="text-blue-600">Login here</Link></p>
         </form>
