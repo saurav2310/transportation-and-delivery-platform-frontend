@@ -68,7 +68,7 @@ const UserLogin = () => {
           <p className="mt-5 text-center">New Here?, <Link to='/user/signup' className="text-blue-600">Create an account</Link></p>
         </form>
       </div>
-      <div className="">
+      <div className="pb-12">
         <Link
           to='/captain/login'
           className="bg-[#FFF44F] flex items-center justify-center text-black font-semibold  rounded px-4 py-2 w-full mt-6"

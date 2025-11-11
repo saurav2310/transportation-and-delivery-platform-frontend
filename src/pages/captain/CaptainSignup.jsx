@@ -155,7 +155,7 @@ const CaptainSignup = () => {
           <p className="mt-5 text-center">Already have a account? <Link to='/captain/login' className="text-blue-600">Login here</Link></p>
         </form>
       </div>
-      <div className="">
+      <div className="pb-12">
         <p className='text-gray-600 text-xs text-center'>
           By proceeding, you agree to our <Link to='/' className="text-blue-600">Terms of Service</Link> and acknowledge that you have read our <Link to='/' className="text-blue-600">Privacy Policy</Link>.
         </p>

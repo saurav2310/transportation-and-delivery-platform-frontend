@@ -69,7 +69,7 @@ const CaptainLogin = () => {
           <p className="mt-5 text-center">Drive. Earn. Lead. <Link to='/captain/signup' className="text-blue-600">Register as Captain</Link></p>
         </form>
       </div>
-      <div className="">
+      <div className="pb-12">
         <Link
           to='/user/login'
           className="bg-[#32CD32] flex items-center justify-center text-white font-semibold  rounded px-4 py-2 w-full mt-6"
